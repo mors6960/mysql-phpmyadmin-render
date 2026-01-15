@@ -1,3 +1,2 @@
-FROM phpmyadmin/phpmyadmin
-
-# Optional: Add custom configuration
+FROM phpmyadmin/phpmyadmin:latest
+EXPOSE 80
