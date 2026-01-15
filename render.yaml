@@ -1,21 +1,5 @@
 services:
   - type: web
-    name: mysql-db
-    plan: free
-    runtime: docker
-    dockerfilePath: Dockerfile.mysql
-    numInstances: 1
-    envVars:
-      - key: MYSQL_ROOT_PASSWORD
-        value: rootpass
-      - key: MYSQL_DATABASE
-        value: appdb
-      - key: MYSQL_USER
-        value: appuser
-      - key: MYSQL_PASSWORD
-        value: apppass
-
-  - type: web
     name: phpmyadmin
     plan: free
     runtime: docker
@@ -23,13 +7,12 @@ services:
     numInstances: 1
     envVars:
       - key: PMA_HOST
-        fromService:
-          type: web
-          name: mysql-db
-          property: host
+        value: mysql-production-86f8.up.railway.app
       - key: PMA_USER
-        value: appuser
+        value: root
       - key: PMA_PASSWORD
-        value: apppass
+        value: dpGCXPUHOzILQMabptMiAbIwxldKAYbk
+      - key: PMA_PORT
+        value: "3306"
       - key: PMA_ARBITRARY
         value: "0"
