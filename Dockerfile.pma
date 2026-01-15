@@ -1,0 +1,3 @@
+FROM phpmyadmin/phpmyadmin
+
+# Optional: Add custom configuration

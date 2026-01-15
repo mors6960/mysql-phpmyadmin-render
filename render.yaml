@@ -1,6 +1,46 @@
 services:
+  # MySQL Database Service
+  # Note: This is a Private Service (pserv) which is recommended for databases.
+  # If you want a setup without a paid Private Service, you can try changing `type: pserv` to `type: web`,
+  # but note that Web Services sleep on the free tier which may cause connection issues.
+  - type: pserv
+    name: mysql-db
+    runtime: docker
+    dockerfilePath: Dockerfile.mysql
+    numInstances: 1
+    # Disk is required for data persistence. This creates a paid disk on Render.
+    # To run without persistence (data lost on restart), remove the `disk` block.
+    disk:
+      name: mysql_data
+      mountPath: /var/lib/mysql
+      sizeGB: 10
+    envVars:
+      - key: MYSQL_ROOT_PASSWORD
+        value: rootpass
+      - key: MYSQL_DATABASE
+        value: appdb
+      - key: MYSQL_USER
+        value: appuser
+      - key: MYSQL_PASSWORD
+        value: apppass
+
+  # phpMyAdmin Web Interface
   - type: web
     name: phpmyadmin
-    env: docker
-    plan: free
-    dockerCommand: docker compose up
+    plan: free # Explicitly trying for free tier if available
+    runtime: docker
+    dockerfilePath: Dockerfile.pma
+    numInstances: 1
+    envVars:
+      - key: PMA_HOST
+        fromService:
+          type: pserv
+          name: mysql-db
+          property: host
+      - key: PMA_USER
+        value: appuser
+      - key: PMA_PASSWORD
+        value: apppass
+      # Allow login to other servers if needed, or specific to the mapped user above
+      - key: PMA_ARBITRARY
+        value: "0"
